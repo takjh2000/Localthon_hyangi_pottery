@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>향기도예 — 느림의 미학</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ───── Reset & Base ───── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #f8f4ee;
+      --warm:    #f2ebe0;
+      --clay:    #9e7b5a;
+      --clay-lt: #c9a882;
+      --brown:   #4a321e;
+      --dark:    #2a1c0e;
+      --gray:    #7a6a5a;
+      --line:    #ddd4c5;
+      --white:   #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ───── Utility ───── */
+    .container { width: 100%; max-width: 480px; margin: 0 auto; padding: 0 24px; }
+    .section    { padding: 80px 0; }
+    .section-alt{ background: var(--white); }
+
+    .label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--clay);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--brown);
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.9;
+    }
+
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--clay-lt);
+      margin: 28px 0;
+    }
+
+    /* ───── Language Toggle ───── */
+    #lang-toggle {
+      position: fixed;
+      top: 18px;
+      right: 64px;
+      z-index: 200;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      background: transparent;
+      border: 1px solid var(--clay-lt);
+      color: var(--brown);
+      padding: 4px 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    #lang-toggle:hover { background: var(--clay); color: var(--white); border-color: var(--clay); }
+
+    /* ───── Header / Nav ───── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(248, 244, 238, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      height: 56px;
+      display: flex;
+      align-items: center;
+    }
+
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--brown);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+    .logo span { font-family: 'Cormorant Garamond', serif; font-size: 11px; display: block; color: var(--clay); letter-spacing: 0.2em; font-style: italic; line-height: 1; }
+
+    /* Hamburger */
+    .hamburger {
+      width: 28px; height: 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      cursor: pointer; background: none; border: none; padding: 0;
+    }
+    .hamburger span {
+      display: block; height: 1px; background: var(--brown);
+      transition: transform 0.3s, opacity 0.3s;
+      transform-origin: center;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(9.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-9.5px) rotate(-45deg); }
+
+    /* Nav drawer */
+    nav {
+      position: fixed;
+      top: 56px; left: 0; right: 0; bottom: 0;
+      background: var(--cream);
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    nav.open { transform: translateX(0); }
+
+    nav a {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--brown);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--clay); }
+
+    /* ───── Hero ───── */
+    #hero {
+      min-height: 100svh;
+      padding-top: 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 120% 80% at 70% 30%, rgba(201,168,130,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 60% at 20% 80%, rgba(158,123,90,0.12) 0%, transparent 50%);
+    }
+
+    /* Decorative circle */
+    .hero-circle {
+      position: absolute;
+      top: 80px; right: -60px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,130,0.35);
+    }
+    .hero-circle::after {
+      content: '';
+      position: absolute;
+      top: 20px; left: 20px; right: 20px; bottom: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,130,0.2);
+    }
+
+    .hero-content {
+      position: relative;
+      padding: 60px 24px 72px;
+      max-width: 480px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      letter-spacing: 0.35em;
+      color: var(--clay);
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 42px;
+      font-weight: 300;
+      line-height: 1.25;
+      color: var(--brown);
+      margin-bottom: 8px;
+    }
+    .hero-title strong { font-weight: 500; }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--clay);
+      letter-spacing: 0.1em;
+      margin-bottom: 32px;
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--gray);
+      line-height: 1.95;
+      max-width: 300px;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--clay-lt);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+    }
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, var(--clay-lt), transparent);
+      animation: scrollLine 1.5s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      51%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ───── About ───── */
+    #about { padding: 88px 0; }
+
+    .about-quote {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--brown);
+      border-left: 2px solid var(--clay);
+      padding-left: 20px;
+      margin-bottom: 32px;
+    }
+
+    /* ───── Philosophy ───── */
+    #philosophy { padding: 88px 0; }
+
+    .process-list { margin-top: 36px; display: flex; flex-direction: column; gap: 0; }
+
+    .process-item {
+      display: flex;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .process-item:first-child { border-top: 1px solid var(--line); }
+
+    .process-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 300;
+      color: var(--clay-lt);
+      line-height: 1;
+      min-width: 36px;
+      padding-top: 2px;
+    }
+
+    .process-text h3 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--brown);
+      margin-bottom: 6px;
+    }
+    .process-text p { font-size: 13px; }
+
+    /* ───── Products ───── */
+    #products { padding: 88px 0; }
+
+    .product-grid {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .product-card {
+      cursor: pointer;
+      group: true;
+    }
+
+    .product-thumb {
+      width: 100%;
+      aspect-ratio: 1;
+      background: var(--warm);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-thumb::before {
+      content: attr(data-icon);
+      font-size: 48px;
+      opacity: 0.35;
+    }
+
+    /* Subtle texture overlay */
+    .product-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+    }
+
+    /* Clay-tone backgrounds per card */
+    .product-card:nth-child(1) .product-thumb { background: #e8dccf; }
+    .product-card:nth-child(2) .product-thumb { background: #ddd0bf; }
+    .product-card:nth-child(3) .product-thumb { background: #cfc1ae; }
+    .product-card:nth-child(4) .product-thumb { background: #d6c8b5; }
+
+    .product-name {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 14px;
+      color: var(--brown);
+      margin-bottom: 4px;
+    }
+    .product-name-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--clay);
+    }
+
+    /* ───── Experience ───── */
+    #experience { padding: 88px 0; }
+
+    .exp-card {
+      background: var(--warm);
+      border-radius: 8px;
+      padding: 28px 24px;
+      margin-bottom: 16px;
+    }
+    .exp-card:last-child { margin-bottom: 0; }
+
+    .exp-card .tag {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--clay);
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    .exp-card h3 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--brown);
+      margin-bottom: 8px;
+    }
+
+    .exp-card p { font-size: 13px; }
+
+    /* ───── SNS Section ───── */
+    #sns { padding: 88px 0; }
+
+    .sns-grid {
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sns-link {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      text-decoration: none;
+      background: var(--white);
+      transition: border-color 0.2s, transform 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .sns-link:hover, .sns-link:active { border-color: var(--clay); transform: translateY(-2px); }
+
+    .sns-icon {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .sns-link.instagram .sns-icon { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .sns-link.blog      .sns-icon { background: #03c75a; }
+    .sns-link.mbti      .sns-icon { background: var(--clay); }
+
+    .sns-info { flex: 1; }
+    .sns-info strong {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 14px;
+      color: var(--brown);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .sns-info span { font-size: 12px; color: var(--gray); }
+
+    .sns-arrow { color: var(--clay-lt); font-size: 18px; }
+
+    /* Ceramic MBTI card */
+    .mbti-card {
+      background: linear-gradient(135deg, var(--clay) 0%, var(--brown) 100%);
+      border-radius: 12px;
+      padding: 28px 24px;
+      margin-top: 8px;
+      text-align: center;
+    }
+    .mbti-card p {
+      color: rgba(255,255,255,0.8);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .mbti-card h3 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 20px;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .mbti-btn {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.5);
+      color: var(--white);
+      padding: 10px 24px;
+      border-radius: 24px;
+      font-size: 13px;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: background 0.2s;
+    }
+    .mbti-btn:hover { background: rgba(255,255,255,0.15); }
+
+    /* ───── Footer ───── */
+    footer {
+      background: var(--brown);
+      color: rgba(255,255,255,0.65);
+      padding: 48px 0 40px;
+    }
+
+    .footer-logo {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 20px;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .footer-logo-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px;
+      letter-spacing: 0.25em;
+      color: var(--clay-lt);
+      font-style: italic;
+      margin-bottom: 28px;
+    }
+
+    .footer-info { font-size: 12.5px; line-height: 2; }
+    .footer-info strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+
+    .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 24px 0; }
+
+    .footer-copy {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* ───── Language swap ───── */
+    [data-lang="en"] { display: none; }
+    body.lang-en [data-lang="ko"] { display: none; }
+    body.lang-en [data-lang="en"] { display: block; }
+    body.lang-en .label[data-lang="en"]         { display: block; }
+    body.lang-en .hero-desc[data-lang="en"]     { display: block; }
+    body.lang-en .about-quote[data-lang="en"]   { display: block; }
+    /* inline-level */
+    [data-lang-inline="en"] { display: none; }
+    body.lang-en [data-lang-inline="ko"] { display: none; }
+    body.lang-en [data-lang-inline="en"] { display: inline; }
+
+    /* ───── Fade-in on scroll ───── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  </style>
+</head>
+<body>
+
+<!-- Language toggle -->
+<button id="lang-toggle" aria-label="언어 전환">EN</button>
+
+<!-- Header -->
+<header>
+  <div class="container">
+    <a href="#" class="logo">
+      향기도예
+      <span>Hyangi Pottery</span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="메뉴 열기">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Nav drawer -->
+<nav id="nav-drawer">
+  <a href="#about"       onclick="closeNav()"><span data-lang-inline="ko">소개</span><span data-lang-inline="en">About</span></a>
+  <a href="#philosophy"  onclick="closeNav()"><span data-lang-inline="ko">제작 철학</span><span data-lang-inline="en">Philosophy</span></a>
+  <a href="#products"    onclick="closeNav()"><span data-lang-inline="ko">제품</span><span data-lang-inline="en">Products</span></a>
+  <a href="#experience"  onclick="closeNav()"><span data-lang-inline="ko">체험</span><span data-lang-inline="en">Experience</span></a>
+  <a href="#sns"         onclick="closeNav()"><span data-lang-inline="ko">SNS & 링크</span><span data-lang-inline="en">SNS & Links</span></a>
+  <a href="#contact"     onclick="closeNav()"><span data-lang-inline="ko">연락처</span><span data-lang-inline="en">Contact</span></a>
+</nav>
+
+<!-- ── Hero ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-content">
+    <span class="hero-en">Hyangi Pottery · Since 20 ––</span>
+    <h1 class="hero-title">
+      <span data-lang-inline="ko">손으로 빚는<br><strong>느림의 미학</strong></span>
+      <span data-lang-inline="en">The Aesthetics<br><strong>of Slowness</strong></span>
+    </h1>
+    <p class="hero-sub">
+      <span data-lang-inline="ko">향기도예</span>
+      <span data-lang-inline="en">Hyangi Pottery</span>
+    </p>
+    <p class="hero-desc" data-lang="ko">
+      흙을 만지는 일은 서두름 없이, 천천히.<br>
+      한 점 한 점 손으로 빚어낸 그릇에는<br>
+      시간의 결이 그대로 남습니다.
+    </p>
+    <p class="hero-desc" data-lang="en">
+      No hurry. Just clay, hands, and time.<br>
+      Each piece carries the texture<br>
+      of quiet, unhurried making.
+    </p>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- ── About ── -->
+<section id="about" class="section section-alt">
+  <div class="container">
+    <span class="label" data-lang="ko">공방 소개</span>
+    <span class="label" data-lang="en">About the Studio</span>
+
+    <div class="reveal">
+      <blockquote class="about-quote" data-lang="ko">
+        안녕하세요,<br>향기도예입니다.
+      </blockquote>
+      <blockquote class="about-quote" data-lang="en">
+        Hello,<br>we are Hyangi Pottery.
+      </blockquote>
+    </div>
+
+    <div class="reveal">
+      <p data-lang="ko">
+        향기도예는 빠름보다 느림을, 많음보다 깊음을 추구하는 도자기 공방입니다.<br><br>
+        기계 대신 손을, 효율 대신 정성을 택하며 매일 흙과 마주합니다.
+        한 점의 그릇이 완성되기까지 걸리는 시간 안에 작가의 온기와 숨결이 담깁니다.
+      </p>
+      <p data-lang="en">
+        Hyangi Pottery is a ceramic studio that values depth over speed,
+        and presence over productivity.<br><br>
+        We choose hands over machines, sincerity over efficiency —
+        meeting clay every day with care. Each finished piece holds
+        the warmth and breath of its maker.
+      </p>
+    </div>
+
+    <div class="divider reveal"></div>
+
+    <div class="reveal">
+      <h2 data-lang="ko">느림의 미학</h2>
+      <h2 data-lang="en">Aesthetics of Slowness</h2>
+      <p data-lang="ko">
+        빠르게 만들어지는 것은 빠르게 잊힙니다.<br>
+        향기도예는 천천히 만든 것만이 오래 남는다고 믿습니다.<br>
+        그릇 한 점에 담긴 시간이, 사용하는 이의 일상을 조금 더 특별하게 만들기를 바랍니다.
+      </p>
+      <p data-lang="en">
+        Things made quickly are quickly forgotten.<br>
+        We believe only what is made slowly truly lasts.<br>
+        We hope the time held in each piece makes everyday life a little more special.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Philosophy ── -->
+<section id="philosophy" class="section">
+  <div class="container">
+    <span class="label" data-lang="ko">제작 방식 & 철학</span>
+    <span class="label" data-lang="en">Process & Philosophy</span>
+
+    <div class="reveal">
+      <h2 data-lang="ko">흙에서 식탁까지,<br>온전히 손으로</h2>
+      <h2 data-lang="en">From Clay to Table,<br>Entirely by Hand</h2>
+      <p data-lang="ko">
+        향기도예의 모든 작품은 선반 성형에서 유약, 소성까지 작가가 직접 작업합니다.
+        자연에서 온 재료 본연의 아름다움을 살리면서, 일상에서 편안하게 쓰일 수 있는 형태를 추구합니다.
+      </p>
+      <p data-lang="en">
+        Every piece at Hyangi Pottery is made by hand — from wheel-throwing
+        to glazing and firing. We bring out the natural beauty of each material
+        while shaping forms that feel comfortable in everyday use.
+      </p>
+    </div>
+
+    <ol class="process-list reveal">
+      <li class="process-item">
+        <span class="process-num">01</span>
+        <div class="process-text">
+          <h3 data-lang-inline="ko">흙 고르기</h3>
+          <h3 data-lang-inline="en">Choosing Clay</h3>
+          <p data-lang="ko">작품의 쓰임과 느낌에 맞는 흙을 직접 선별합니다. 질감과 색감, 소성 온도를 고려합니다.</p>
+          <p data-lang="en">We hand-select clay suited to each piece's use and feel, considering texture, color, and firing temperature.</p>
+        </div>
+      </li>
+      <li class="process-item">
+        <span class="process-num">02</span>
+        <div class="process-text">
+          <h3 data-lang-inline="ko">손 성형 / 물레 성형</h3>
+          <h3 data-lang-inline="en">Hand-building / Wheel-throwing</h3>
+          <p data-lang="ko">손과 물레를 이용해 형태를 빚습니다. 미세한 불균형이 오히려 자연스러운 아름다움이 됩니다.</p>
+          <p data-lang="en">Forms are shaped by hand or on the wheel. Slight irregularities become natural beauty.</p>
+        </div>
+      </li>
+      <li class="process-item">
+        <span class="process-num">03</span>
+        <div class="process-text">
+          <h3 data-lang-inline="ko">건조와 초벌</h3>
+          <h3 data-lang-inline="en">Drying & Bisque Firing</h3>
+          <p data-lang="ko">천천히 건조시킨 후 초벌구이로 단단하게 굳힙니다. 서두르지 않는 것이 핵심입니다.</p>
+          <p data-lang="en">After slow drying, pieces are bisque-fired to harden. Not rushing is the key.</p>
+        </div>
+      </li>
+      <li class="process-item">
+        <span class="process-num">04</span>
+        <div class="process-text">
+          <h3 data-lang-inline="ko">유약과 재벌</h3>
+          <h3 data-lang-inline="en">Glazing & Glaze Firing</h3>
+          <p data-lang="ko">자연 원료 기반의 유약을 손으로 바르고, 고온에서 재벌구이합니다. 불이 만들어내는 색은 매번 새롭습니다.</p>
+          <p data-lang="en">Natural glazes are applied by hand, then high-fired. The colors fire creates are always new.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ── Products ── -->
+<section id="products" class="section section-alt">
+  <div class="container">
+    <span class="label" data-lang="ko">제품 소개</span>
+    <span class="label" data-lang="en">Products</span>
+
+    <div class="reveal">
+      <h2 data-lang="ko">일상을 담는<br>도자기</h2>
+      <h2 data-lang="en">Ceramics for<br>Everyday Life</h2>
+      <p data-lang="ko">자연 유약의 고요한 색감, 손의 흔적이 남은 형태. 향기도예의 그릇은 매일 꺼내고 싶은 것들입니다.</p>
+      <p data-lang="en">Quiet tones of natural glaze, forms that hold the trace of hands. Hyangi Pottery pieces are things you'll want to use every day.</p>
+    </div>
+
+    <div class="product-grid reveal">
+      <div class="product-card">
+        <div class="product-thumb" data-icon="🍵"></div>
+        <p class="product-name" data-lang="ko">머그 & 컵</p>
+        <p class="product-name" data-lang="en">Mugs & Cups</p>
+        <p class="product-name-en">Mugs</p>
+      </div>
+      <div class="product-card">
+        <div class="product-thumb" data-icon="🍚"></div>
+        <p class="product-name" data-lang="ko">공기 & 그릇</p>
+        <p class="product-name" data-lang="en">Bowls & Dishes</p>
+        <p class="product-name-en">Bowls</p>
+      </div>
+      <div class="product-card">
+        <div class="product-thumb" data-icon="🌿"></div>
+        <p class="product-name" data-lang="ko">화병 & 오브제</p>
+        <p class="product-name" data-lang="en">Vases & Objects</p>
+        <p class="product-name-en">Vases</p>
+      </div>
+      <div class="product-card">
+        <div class="product-thumb" data-icon="🍃"></div>
+        <p class="product-name" data-lang="ko">찻잔 & 다기</p>
+        <p class="product-name" data-lang="en">Tea Sets</p>
+        <p class="product-name-en">Tea Ware</p>
+      </div>
+    </div>
+
+    <p style="margin-top:28px; font-size:12px; color:var(--clay); text-align:center;" class="reveal">
+      <span data-lang-inline="ko">제품 상세는 인스타그램에서 확인하세요 ↓</span>
+      <span data-lang-inline="en">See product details on Instagram ↓</span>
+    </p>
+  </div>
+</section>
+
+<!-- ── Experience ── -->
+<section id="experience" class="section">
+  <div class="container">
+    <span class="label" data-lang="ko">체험 프로그램</span>
+    <span class="label" data-lang="en">Experience Programs</span>
+
+    <div class="reveal">
+      <h2 data-lang="ko">직접 빚어보는<br>도자기 체험</h2>
+      <h2 data-lang="en">Make Your Own<br>Ceramic Piece</h2>
+      <p data-lang="ko">향기도예에서는 누구나 도자기를 직접 만드는 체험을 할 수 있습니다. 흙을 처음 만지는 분도 괜찮습니다.</p>
+      <p data-lang="en">Anyone can try making ceramics at Hyangi Pottery. Even first-timers are welcome.</p>
+    </div>
+
+    <div class="reveal" style="margin-top:32px;">
+      <div class="exp-card">
+        <span class="tag">
+          <span data-lang-inline="ko">입문</span>
+          <span data-lang-inline="en">Intro</span>
+        </span>
+        <h3 data-lang="ko">핀칭 & 슬라브 체험</h3>
+        <h3 data-lang="en">Pinching & Slab Building</h3>
+        <p data-lang="ko">손으로 직접 눌러 형태를 잡는 가장 기본적인 성형 방식입니다. 소요 시간 약 90분.</p>
+        <p data-lang="en">The most basic hand-building technique — shaping clay by pressing. Approx. 90 minutes.</p>
+      </div>
+      <div class="exp-card">
+        <span class="tag">
+          <span data-lang-inline="ko">심화</span>
+          <span data-lang-inline="en">Advanced</span>
+        </span>
+        <h3 data-lang="ko">물레 성형 체험</h3>
+        <h3 data-lang="en">Wheel-throwing Experience</h3>
+        <p data-lang="ko">물레 위에서 흙이 형태를 만들어가는 경험. 소요 시간 약 2시간.</p>
+        <p data-lang="en">Experience clay taking shape on the spinning wheel. Approx. 2 hours.</p>
+      </div>
+      <div class="exp-card">
+        <span class="tag">
+          <span data-lang-inline="ko">특별</span>
+          <span data-lang-inline="en">Special</span>
+        </span>
+        <h3 data-lang="ko">커플 / 가족 체험</h3>
+        <h3 data-lang="en">Couple & Family Session</h3>
+        <p data-lang="ko">소중한 사람과 함께 만드는 도자기. 기념일, 데이트 코스로도 추천합니다.</p>
+        <p data-lang="en">Make ceramics with someone special. Great for anniversaries or a unique date.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:8px; font-size:12px; color:var(--gray); text-align:center;" class="reveal">
+      <span data-lang-inline="ko">예약 및 문의: 하단 연락처 참조</span>
+      <span data-lang-inline="en">Reservations & inquiries: see contact below</span>
+    </p>
+  </div>
+</section>
+
+<!-- ── SNS ── -->
+<section id="sns" class="section section-alt">
+  <div class="container">
+    <span class="label" data-lang="ko">SNS & 링크</span>
+    <span class="label" data-lang="en">SNS & Links</span>
+
+    <div class="reveal">
+      <h2 data-lang="ko">함께 이어지는<br>향기도예</h2>
+      <h2 data-lang="en">Stay Connected<br>with Hyangi</h2>
+    </div>
+
+    <div class="sns-grid reveal">
+      <a href="https://instagram.com/" target="_blank" rel="noopener" class="sns-link instagram">
+        <div class="sns-icon">📸</div>
+        <div class="sns-info">
+          <strong>Instagram</strong>
+          <span>@hyangi_pottery</span>
+        </div>
+        <span class="sns-arrow">→</span>
+      </a>
+
+      <a href="https://blog.naver.com/" target="_blank" rel="noopener" class="sns-link blog">
+        <div class="sns-icon" style="color:#fff;font-weight:700;font-size:15px;font-family:sans-serif;">N</div>
+        <div class="sns-info">
+          <strong data-lang="ko">네이버 블로그</strong>
+          <strong data-lang="en">Naver Blog</strong>
+          <span data-lang-inline="ko">공방 일상 & 작업 기록</span>
+          <span data-lang-inline="en">Studio diary & work records</span>
+        </div>
+        <span class="sns-arrow">→</span>
+      </a>
+    </div>
+
+    <div class="mbti-card reveal" style="margin-top:24px;">
+      <p data-lang="ko">나는 어떤 도자기일까요?</p>
+      <p data-lang="en">What kind of ceramic are you?</p>
+      <h3 data-lang="ko">도자기 MBTI 테스트</h3>
+      <h3 data-lang="en">Ceramic MBTI Test</h3>
+      <a href="#" class="mbti-btn">
+        <span data-lang-inline="ko">테스트 하러 가기</span>
+        <span data-lang-inline="en">Take the Test</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer / Contact ── -->
+<footer id="contact">
+  <div class="container">
+    <p class="footer-logo">향기도예</p>
+    <p class="footer-logo-en">Hyangi Pottery</p>
+
+    <div class="footer-info">
+      <p><strong data-lang="ko">주소</strong><strong data-lang="en">Address</strong> &nbsp;—&nbsp; <span data-lang-inline="ko">경기도 ○○시 ○○로 ○○</span><span data-lang-inline="en">○○-ro, ○○-si, Gyeonggi-do</span></p>
+      <p><strong data-lang="ko">운영 시간</strong><strong data-lang="en">Hours</strong> &nbsp;—&nbsp; <span data-lang-inline="ko">화–일 10:00 – 18:00 (월 휴무)</span><span data-lang-inline="en">Tue–Sun 10:00–18:00 (Mon closed)</span></p>
+      <p><strong data-lang="ko">전화</strong><strong data-lang="en">Phone</strong> &nbsp;—&nbsp; 010-0000-0000</p>
+      <p><strong>E-mail</strong> &nbsp;—&nbsp; hyangi@example.com</p>
+    </div>
+
+    <hr class="footer-divider" />
+    <p class="footer-copy">© 2025 Hyangi Pottery. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  /* ── Language toggle ── */
+  const body   = document.body;
+  const btn    = document.getElementById('lang-toggle');
+  let   isEn   = false;
+
+  btn.addEventListener('click', () => {
+    isEn = !isEn;
+    body.classList.toggle('lang-en', isEn);
+    btn.textContent = isEn ? 'KO' : 'EN';
+  });
+
+  /* ── Hamburger / Nav ── */
+  const hamburger = document.getElementById('hamburger');
+  const navDrawer = document.getElementById('nav-drawer');
+
+  hamburger.addEventListener('click', () => {
+    const open = navDrawer.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  function closeNav() {
+    navDrawer.classList.remove('open');
+    hamburger.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ── Scroll-reveal ── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ── Header shadow on scroll ── */
+  const header = document.querySelector('header');
+  window.addEventListener('scroll', () => {
+    header.style.boxShadow = window.scrollY > 10
+      ? '0 2px 16px rgba(74,50,30,0.08)'
+      : 'none';
+  }, { passive: true });
+</script>
+</body>
+</html>
